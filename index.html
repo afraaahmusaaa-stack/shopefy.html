@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StaffHub – Human Resource Management System</title>
+<meta name="claude:search" content="StaffHub is a responsive website for a web-based HR management system used in Uganda. Visitors explore the employee lifecycle from recruitment to offboarding, see who uses the system, browse open jobs and apply without an account, and try a demo check-in clock in Kampala time. Resembles an HR software landing page with a careers board.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap nav">
+<a class="logo" href="#top"><i>S</i>StaffHub</a>
+<nav aria-label="Main"><a href="#lifecycle">Lifecycle</a><a href="#roles">Who uses it</a><a href="#jobs">Jobs</a><a href="#rules">Rules</a></nav>
+<button class="btn" id="signin">Staff sign in</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+<div>
+<h1>Every stage of employment, in one place.</h1>
+<p class="lead">StaffHub is a web-based HR system that handles recruitment, onboarding, records, attendance, leave, payroll, company assets, performance and offboarding. Open it in any browser, on a computer, tablet or phone.</p>
+<div class="cta"><a class="btn" href="#jobs">See open jobs</a><a class="btn alt" href="#lifecycle">Explore the lifecycle</a></div>
+</div>
+<div class="clock" aria-live="polite">
+<small>Kampala time (Africa/Kampala)</small>
+<div class="time" id="time">--:--:--</div>
+<small id="date"></small>
+<div class="row"><span>Checked in</span><b id="in">--</b></div>
+<div class="row"><span>Checked out</span><b id="out">--</b></div>
+<button class="btn" id="chk">Check in</button>
+<div class="status" id="st"></div>
+<small>Demo only. StaffHub uses a signed-in check-in. No biometrics or GPS.</small>
+</div>
+</div></section>
+
+<section class="life" id="lifecycle"><div class="wrap">
+<h2>From first vacancy to final day</h2>
+<p class="lead">Select a stage to see who does what and the rule that applies.</p>
+<div class="stages" role="tablist" id="stages"></div>
+<div class="stagebox" id="stagebox" role="tabpanel"></div>
+</div></section>
+
+<section id="roles"><div class="wrap">
+<h2>Eight kinds of users, each with their own view</h2>
+<p class="lead">The System Administrator assigns roles, so people only see what their job needs.</p>
+<div class="grid" id="roleGrid"></div>
+</div></section>
+
+<section id="jobs" class="life"><div class="wrap">
+<h2>Open positions</h2>
+<p class="lead">No account needed. Pick a job and send your application.</p>
+<div class="jobs">
+<div><input class="search" id="q" type="search" placeholder="Search jobs by title or department" aria-label="Search jobs"><div id="jobList"></div></div>
+<form class="apply" id="form">
+<h3 id="applyTitle">Apply for a job</h3>
+<label for="n">Full name</label><input id="n" required autocomplete="name">
+<label for="e">Email</label><input id="e" type="email" required autocomplete="email">
+<label for="p">Phone</label><input id="p" type="tel" autocomplete="tel" placeholder="+256 …">
+<label for="j">Position</label><select id="j" required></select>
+<button class="btn" type="submit">Submit application</button>
+<div class="ok" id="ok" hidden></div>
+</form>
+</div>
+</div></section>
+
+<section id="rules"><div class="wrap">
+<h2>Business rules built in</h2>
+<div class="rules">
+<div><h3>Approvals before action</h3><p>HR approves new positions, offers, payroll sign-off and changes to legal name or bank details.</p></div>
+<div><h3>Own data, own view</h3><p>Employees see their own records, payslips and assets. Managers see their team.</p></div>
+<div><h3>Local by default</h3><p>All amounts are in Ugandan shillings (UGX) and all times follow Africa/Kampala.</p></div>
+</div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>StaffHub – Human Resource Management System</span><span>Amounts in UGX · Time zone Africa/Kampala</span></div></footer>
+
+<dialog id="dlg"><form method="dialog">
+<h3>Staff sign in</h3>
+<label for="se">Work email</label><input id="se" type="email" required>
+<label for="sp">Password</label><input id="sp" type="password" required>
+<div class="cta"><button class="btn" value="ok">Sign in</button><button class="btn alt" value="cancel" formnovalidate>Cancel</button></div>
+<p class="lead" style="font-size:.85rem">Demo page. Real sign-in is connected by the System Administrator.</p>
+</form></dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
